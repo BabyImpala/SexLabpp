@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Single build entry point for SexLabUtil.
+#
+# Usage:
+#   ./build-helper cmake [cmake args...]                                (full CMake CLI, run with "build-tools/linux" as the working directory)
+#   ./build-helper xmake [xmake args...]                                (full xmake CLI, run with build-tools/windows as the working directory)
+#   ./build-helper cmake release|debug [extra cmake --build args...]    (shortcut: configures and builds the matching preset for the current OS)
+#   ./build-helper xmake release|debug [extra xmake args...]            (shortcut: `xmake f -m <config>` then `xmake`)
+
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+usage() {
+    sed -n '2,27p' "${BASH_SOURCE[0]}"
+}
+
+tool="${1:-}"
+case "$tool" in
+    cmake) dir="$root/build-tools/linux" ;;
+    xmake) dir="$root/build-tools/windows" ;;
+    -h|--help|"")
+        usage
+        exit 0
+        ;;
+    *)
+        echo "Usage: $0 <cmake|xmake> [args...]" >&2
+        exit 1
+        ;;
+esac
+shift
+
+cd "$dir"
+
+case "$tool" in
+    cmake)
+        case "${1:-}" in
+            release|debug)
+                config="$1"
+                shift
+                case "$(uname -s)" in
+                    Linux) preset="linux-clangcl-$config" ;;
+                    MINGW*|MSYS*|CYGWIN*) preset="windows-msvc-$config" ;;
+                    *)
+                        echo "No default cmake preset for OS: $(uname -s)" >&2
+                        echo "Use: $0 cmake --preset <preset> ..." >&2
+                        exit 1
+                        ;;
+                esac
+                echo "Building $config with CMake (preset $preset)"
+                cmake --preset "$preset"
+                cmake --build --preset "$preset" "$@"
+                ;;
+            *)
+                exec cmake "$@"
+                ;;
+        esac
+        ;;
+    xmake)
+        case "${1:-}" in
+            release|debug)
+                config="$1"
+                shift
+                echo "Building $config with xmake"
+                xmake f -y -p windows -a x64 -m "$config"
+                xmake "$@"
+                ;;
+            *)
+                exec xmake "$@"
+                ;;
+        esac
+        ;;
+esac

@@ -5,7 +5,7 @@ PROJECT_NAME = "SexLabUtil"
 PROJECT_VERSION = "2.19.0"
 
 -- Includes
-includes("lib/CommonLibSSE-NG/xmake.lua")
+includes("../../lib/CommonLibSSE-NG/xmake.lua")
 includes("xmake/dotenv")
 includes("xmake/papyrus")
 includes("xmake/spriggit")
@@ -154,10 +154,10 @@ add_rules("common")
 -- Target
 target(PROJECT_NAME)
     set_enabled(get_config("build_dll"))
-    add_installfiles("LICENSE", "NOTICE", "EXCEPTIONS.md", {prefixdir = "SexLab/Licenses"})
-    add_installfiles("licenses/LICENSE-Apache-2.0.txt", {prefixdir = "SexLab/Licenses/licenses"})
-    add_installfiles("lib/CommonLibSSE-NG/COPYING.txt", "lib/CommonLibSSE-NG/EXCEPTIONS.md",
-                     "lib/CommonLibSSE-NG/licenses/LICENSE-MIT.txt", {prefixdir = "SexLab/Licenses/CommonLibSSE-NG"})
+    add_installfiles("../../LICENSE", "../../docs/NOTICE", "../../docs/EXCEPTIONS.md", {prefixdir = "SexLab/Licenses"})
+    add_installfiles("../../docs/LICENSE-Apache-2.0.txt", {prefixdir = "SexLab/Licenses/licenses"})
+    add_installfiles("../../lib/CommonLibSSE-NG/COPYING.txt", "../../lib/CommonLibSSE-NG/EXCEPTIONS.md",
+                     "../../lib/CommonLibSSE-NG/licenses/LICENSE-MIT.txt", {prefixdir = "SexLab/Licenses/CommonLibSSE-NG"})
 
     -- Dependencies
     add_packages("yaml-cpp", "magic_enum", "glaze", "simpleini", "glm", "eigen")
@@ -171,14 +171,14 @@ target(PROJECT_NAME)
         })
 
     -- ImGUI
-    add_includedirs("lib/ImGui")
+    add_includedirs("../../lib/ImGui")
     add_defines("_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING")
 
     -- Source files
-    set_pcxxheader("src/PCH.h")
-    add_files("src/**.cpp")
-    add_headerfiles("src/**.h")
-    add_includedirs("src")
+    set_pcxxheader("../../src/PCH.h")
+    add_files("../../src/**.cpp")
+    add_headerfiles("../../src/**.h")
+    add_includedirs("../../src")
 
     -- flags
     add_cxxflags(
@@ -223,22 +223,22 @@ target(PROJECT_NAME)
         import("lib.detect.find_tool")
         local python = find_tool("python3")
         if python then
-            os.execv(python.program, {"scripts/generate_config.py"})
+            os.execv(python.program, {"../../scripts/generate_config.py"})
         else
             print("Warning: Python not found. Skipping config generation.")
         end
 
-        os.vcp(target:targetfile(), "dist/SKSE/Plugins")
-        os.vcp(target:symbolfile(), "dist/SKSE/Plugins")
-        os.vcp("scripts/out/*", "dist/SKSE/Plugins", {copy_if_different = true})
-        target:add("installfiles", "scripts/out/SexLab.ini", {prefixdir = "SKSE/Plugins"})
+        os.vcp(target:targetfile(), "../../dist/SKSE/Plugins")
+        os.vcp(target:symbolfile(), "../../dist/SKSE/Plugins")
+        os.vcp("../../scripts/out/*", "../../dist/SKSE/Plugins", {copy_if_different = true})
+        target:add("installfiles", "../../scripts/out/SexLab.ini", {prefixdir = "SKSE/Plugins"})
     end)
 target_end()
 
 target("papyrus")
     set_enabled(get_config("build_papyrus"))
     set_kind("object")
-    set_targetdir("dist/Scripts")
+    set_targetdir("../../dist/Scripts")
     set_basename("SexLab")
 
     --avoid rebuild on mode change
@@ -246,9 +246,9 @@ target("papyrus")
 
     add_rules("papyrus")
 
-    add_files("dist/Source/Scripts/*.psc")
+    add_files("../../dist/Source/Scripts/*.psc")
 
-    add_includedirs("dist/Source/Scripts")
+    add_includedirs("../../dist/Source/Scripts")
     add_includedirs("$(papyrus_include)/SkyrimLovense/Source/Scripts")
     add_includedirs("$(papyrus_include)/PapyrusUtil SE - Modders Scripting Utility Functions/Source/Scripts")
     add_includedirs("$(papyrus_include)/SkyUI SDK/Source/Scripts")
@@ -277,28 +277,28 @@ target_end()
 target("SexLab.esm")
     set_enabled(get_config("build_spriggit"))
     set_kind("object")
-    set_targetdir("dist")
+    set_targetdir("../../dist")
 
     --avoid rebuild on mode change
     set_policy("build.intermediate_directory", false)
 
     add_rules("spriggit")
-    set_values("spriggit.srcdir", "res/SexLab.esm")
+    set_values("spriggit.srcdir", "../../res/SexLab.esm")
 target_end()
 
 target("assets")
     set_enabled(get_config("build_assets"))
     set_kind("phony")
 
-    add_installfiles("Readme - SexLab Framework.txt", {prefixdir = "SexLab/Licenses"})
-    add_installfiles("dist/(Interface/SexLab/**)")
-    add_installfiles("dist/(Interface/Translations/*.txt)")
-    add_installfiles("dist/(SKSE/CustomConsole/*.yaml)")
-    add_installfiles("dist/(SKSE/Plugins/*.ini)")
-    add_installfiles("dist/(SKSE/SexLab/**)")
-    add_installfiles("dist/(meshes/**)")
-    add_installfiles("dist/(textures/**)")
-    add_installfiles("dist/(Sound/**)")
+    add_installfiles("../../docs/Readme - SexLab Framework.txt", {prefixdir = "SexLab/Licenses"})
+    add_installfiles("../../dist/(Interface/SexLab/**)")
+    add_installfiles("../../dist/(Interface/Translations/*.txt)")
+    add_installfiles("../../dist/(SKSE/CustomConsole/*.yaml)")
+    add_installfiles("../../dist/(SKSE/Plugins/*.ini)")
+    add_installfiles("../../dist/(SKSE/SexLab/**)")
+    add_installfiles("../../dist/(meshes/**)")
+    add_installfiles("../../dist/(textures/**)")
+    add_installfiles("../../dist/(Sound/**)")
 target_end()
 
 task("serialize")

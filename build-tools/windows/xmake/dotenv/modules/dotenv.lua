@@ -12,7 +12,9 @@ function load()
     end
 
     if type(dotenv) ~= "string" then
-        dotenv = ".env"
+        -- xmake.lua now lives in build-tools/windows/; the actual project
+        -- root (where .env is) is two directories up.
+        dotenv = "../../.env"
     end
 
     dotenv = path.absolute(dotenv, "$(projectdir)")

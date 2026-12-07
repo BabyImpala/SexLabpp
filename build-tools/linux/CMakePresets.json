@@ -1,0 +1,141 @@
+{
+  "version": 4,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 23,
+    "patch": 0
+  },
+  "include": [
+    "../../lib/CommonLibSSE-NG/CMakePresets.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "windows-msvc-debug",
+      "displayName": "Windows (MSVC, Debug)",
+      "inherits": [
+        "buildtype-debug",
+        "architecture-x64",
+        "platform-win32-unicode",
+        "generator-ninja",
+        "compiler-msvc",
+        "packaging-vcpkg",
+        "runtimes-all",
+        "common"
+      ],
+      "binaryDir": "${sourceDir}/../../build/windows-msvc-debug"
+    },
+    {
+      "name": "windows-msvc-release",
+      "displayName": "Windows (MSVC, Release)",
+      "inherits": [
+        "buildtype-release",
+        "architecture-x64",
+        "platform-win32-unicode",
+        "generator-ninja",
+        "compiler-msvc",
+        "packaging-vcpkg",
+        "runtimes-all",
+        "common"
+      ],
+      "binaryDir": "${sourceDir}/../../build/windows-msvc-release"
+    },
+    {
+      "name": "windows-clangcl-debug",
+      "displayName": "Windows (Clang-CL, Debug)",
+      "inherits": [
+        "buildtype-debug",
+        "architecture-x64",
+        "platform-win32-unicode",
+        "generator-ninja",
+        "compiler-clang-cl",
+        "packaging-vcpkg",
+        "runtimes-all",
+        "common"
+      ],
+      "binaryDir": "${sourceDir}/../../build/windows-clangcl-debug"
+    },
+    {
+      "name": "windows-clangcl-release",
+      "displayName": "Windows (Clang-CL, Release)",
+      "inherits": [
+        "buildtype-release",
+        "architecture-x64",
+        "platform-win32-unicode",
+        "generator-ninja",
+        "compiler-clang-cl",
+        "packaging-vcpkg",
+        "runtimes-all",
+        "common"
+      ],
+      "binaryDir": "${sourceDir}/../../build/windows-clangcl-release"
+    },
+    {
+      "name": "linux-clangcl-debug",
+      "displayName": "Linux host -> Windows (Clang-CL cross, Debug)",
+      "description": "Cross-compiles the same Windows PE/MSVC-ABI output as a native build, using clang-cl + lld-link against an xwin sysroot. See lib/CommonLibSSE-NG/examples/linux-cross-compile/README.md for one-time host setup (clang/lld/ninja, wine, xwin, vcpkg).",
+      "inherits": [
+        "buildtype-debug",
+        "architecture-x64",
+        "platform-win32-unicode",
+        "generator-ninja",
+        "compiler-linux-clangcl",
+        "packaging-vcpkg-linux-clangcl",
+        "runtimes-all",
+        "common"
+      ],
+      "cacheVariables": {
+        "VCPKG_OVERLAY_TRIPLETS": "${sourceDir}/../../lib/CommonLibSSE-NG/examples/linux-cross-compile/custom-triplets",
+        "VCPKG_OVERLAY_PORTS": "${sourceDir}/../../lib/CommonLibSSE-NG/examples/linux-cross-compile/custom-ports",
+        "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "${sourceDir}/../../lib/CommonLibSSE-NG/cmake/toolchain-linux-clangcl.cmake"
+      },
+      "binaryDir": "${sourceDir}/../../build/linux-clangcl-debug"
+    },
+    {
+      "name": "linux-clangcl-release",
+      "displayName": "Linux host -> Windows (Clang-CL cross, Release)",
+      "description": "Cross-compiles the same Windows PE/MSVC-ABI output as a native build, using clang-cl + lld-link against an xwin sysroot. See lib/CommonLibSSE-NG/examples/linux-cross-compile/README.md for one-time host setup (clang/lld/ninja, wine, xwin, vcpkg).",
+      "inherits": [
+        "buildtype-release",
+        "architecture-x64",
+        "platform-win32-unicode",
+        "generator-ninja",
+        "compiler-linux-clangcl",
+        "packaging-vcpkg-linux-clangcl",
+        "runtimes-all",
+        "common"
+      ],
+      "cacheVariables": {
+        "VCPKG_OVERLAY_TRIPLETS": "${sourceDir}/../../lib/CommonLibSSE-NG/examples/linux-cross-compile/custom-triplets",
+        "VCPKG_OVERLAY_PORTS": "${sourceDir}/../../lib/CommonLibSSE-NG/examples/linux-cross-compile/custom-ports",
+        "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "${sourceDir}/../../lib/CommonLibSSE-NG/cmake/toolchain-linux-clangcl.cmake"
+      },
+      "binaryDir": "${sourceDir}/../../build/linux-clangcl-release"
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-msvc-debug",
+      "configurePreset": "windows-msvc-debug"
+    },
+    {
+      "name": "windows-msvc-release",
+      "configurePreset": "windows-msvc-release"
+    },
+    {
+      "name": "windows-clangcl-debug",
+      "configurePreset": "windows-clangcl-debug"
+    },
+    {
+      "name": "windows-clangcl-release",
+      "configurePreset": "windows-clangcl-release"
+    },
+    {
+      "name": "linux-clangcl-debug",
+      "configurePreset": "linux-clangcl-debug"
+    },
+    {
+      "name": "linux-clangcl-release",
+      "configurePreset": "linux-clangcl-release"
+    }
+  ]
+}
