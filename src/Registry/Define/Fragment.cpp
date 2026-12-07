@@ -68,7 +68,7 @@ namespace Registry
             value.set(RaceKeyToValue(race));
             break;
         }
-        if (a_submissive, a_actor->IsDead() || a_actor->AsActorState()->IsUnconscious() || a_actor->AsActorValueOwner()->GetActorValue(RE::ActorValue::kVariable05) < 0)
+        if (a_actor->IsDead() || a_actor->AsActorState()->IsUnconscious() || a_actor->AsActorValueOwner()->GetActorValue(RE::ActorValue::kVariable05) < 0)
             value.set(Unconscious);
         if (a_submissive) {
             value.set(Submissive);

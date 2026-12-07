@@ -1,4 +1,6 @@
+// PCH is skipped for this file (see CMakeLists.txt); include it explicitly
 #include "Expression.h"
+#include "PCH.h"
 
 namespace Registry
 {

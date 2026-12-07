@@ -108,3 +108,11 @@ namespace Registry
     };
 
 }  // namespace Registry::Voice
+
+// VoiceAnnotation::Muffled (1 << 7 == 128) is above magic_enum's default scan range (max 127)
+template <>
+struct magic_enum::customize::enum_range<Registry::VoiceAnnotation>
+{
+    static constexpr int min = 0;
+    static constexpr int max = 128;
+};

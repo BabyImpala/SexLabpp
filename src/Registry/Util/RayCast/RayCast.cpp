@@ -95,7 +95,15 @@ Raycast::RayResult Raycast::hkpCastRay(const glm::vec4& start, const glm::vec4& 
     if (physicsWorld) {
         typedef void (__thiscall RE::bhkWorld::*CastRay)(SkyrimSE::hkpRayCastInfo*) const;
 
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wcast-function-type-mismatch"
+#endif
+        // Deliberate: PickObject is invoked through its raw hkpRayCastInfo overload (see TODO below)
         (physicsWorld->*reinterpret_cast<CastRay>(&RE::bhkWorld::PickObject))(&info);
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#endif
         //physicsWorld->CastRay(&info); // <-- use this instead, fix param
     }
 

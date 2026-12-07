@@ -9,7 +9,7 @@
 #include <atomic>
 #include <glaze/glaze.hpp>
 #include <glm/glm.hpp>
-#include <magic_enum.hpp>
+#include <magic_enum/magic_enum.hpp>
 #include <ranges>
 #include <unordered_map>
 #include <yaml-cpp/yaml.h>
