@@ -101,7 +101,7 @@ namespace Registry
         template <typename T, typename S>
         bool HasType(T a_container, S a_projection) const
         {
-            return std::ranges::any_of(data, a_container, [a_projection](auto&& it) {
+            return std::ranges::any_of(data, a_container, [this, a_projection](auto&& it) {
                 FurnitureType type = a_projection(it);
                 return HasType(type);
             });

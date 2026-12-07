@@ -6,7 +6,7 @@
 
 namespace Papyrus::SystemConfig
 {
-    template <class T, size_t ArgC = -1>
+    template <class T, size_t ArgC = static_cast<size_t>(-1)>
     inline T GetSetting(VM* a_vm, StackID a_stackID, const std::string& a_setting)
     {
         auto w = Settings::table.find(a_setting);

@@ -242,8 +242,11 @@ namespace Thread
 
       private:
         static inline std::shared_mutex _mInstances{};
-        static inline std::vector<std::unique_ptr<Instance>> instances{};
-        static inline std::vector<std::unique_ptr<Instance>> pendingInstances{};
+        static std::vector<std::unique_ptr<Instance>> instances;
+        static std::vector<std::unique_ptr<Instance>> pendingInstances;
     };
+
+    inline std::vector<std::unique_ptr<Instance>> Instance::instances{};
+    inline std::vector<std::unique_ptr<Instance>> Instance::pendingInstances{};
 
 }  // namespace Thread

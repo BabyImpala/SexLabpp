@@ -8,6 +8,10 @@ namespace Registry
       name(a_node["Name"].as<std::string>()),
       displayName(a_node["DisplayName"].as<std::string>(""s)),
       enabled(true),
+      tags([&]() -> decltype(tags) {
+          const auto& node = a_node["Tags"];
+          return { node.IsScalar() ? std::vector{ node.as<std::string>() } : node.as<std::vector<std::string>>() };
+      }()),
       sex([&]() {
           auto node = a_node["Actor"]["Sex"];
           if (!node.IsDefined())
@@ -32,10 +36,6 @@ namespace Registry
           if (!node.IsDefined())
               return Pitch::Unknown;
           return magic_enum::enum_cast<Pitch>(node.as<std::string>(), magic_enum::case_insensitive).value_or(Pitch::Unknown);
-      }()),
-      tags([&]() -> decltype(tags) {
-          const auto& node = a_node["Tags"];
-          return { node.IsScalar() ? std::vector{ node.as<std::string>() } : node.as<std::vector<std::string>>() };
       }()),
       defaultset(a_node),
       extrasets([&]() {

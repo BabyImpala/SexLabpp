@@ -43,7 +43,7 @@ namespace Thread::Hooks
                 logger::info("Installed player draw weapon hook");
             }
 
-			// This is called when either a mod, or the player tries to unsheathe their weapon
+            // This is called when either a mod, or the player tries to unsheathe their weapon
             static void Thunk(RE::PlayerCharacter* a_player, bool a_draw)
             {
                 if (!a_draw || !blockDraw.load(std::memory_order_relaxed)) {

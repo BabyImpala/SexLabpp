@@ -1,12 +1,12 @@
 #include "SceneHUD.h"
 #include "Elements/AnimSpeedOverlay.h"
+#include "Elements/DebugNodeDraw.h"
 #include "Elements/ElementCtrlPanel.h"
 #include "Elements/EnjBarsOverlay.h"
 #include "Elements/OffsetAdjustPanel.h"
 #include "Elements/PseudoPanelStack.h"
 #include "Elements/SceneSelectPanel.h"
 #include "Elements/ThreadConfigPanel.h"
-#include "Elements/DebugNodeDraw.h"
 
 namespace Thread::Interface
 {

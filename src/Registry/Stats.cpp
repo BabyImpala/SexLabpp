@@ -229,7 +229,7 @@ namespace Registry::Statistics
     }
 
     ActorEncounter::ActorEncounter(RE::Actor* fst, RE::Actor* snd, EncounterType a_type) :
-      npc1(fst), npc2(snd), _lastmet(0), _timesmet(0), _timesaggressor(0), _timesvictim(0)
+      npc1(fst), npc2(snd), _lastmet(0), _timesmet(0), _timesvictim(0), _timesaggressor(0)
     {
         Update(a_type);
     }

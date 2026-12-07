@@ -44,7 +44,7 @@ namespace Thread::Interface
             std::size_t positionIndex{};
             std::string label;
             std::array<AxisState, kAxisDefinitions.size()> axes{};
-            std::optional<std::size_t> draggingAxis;
+            std::optional<std::size_t> draggingAxis{};
             bool isCenter{ false };
             bool open{ true };
         };

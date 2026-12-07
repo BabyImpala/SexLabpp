@@ -207,9 +207,9 @@ namespace Thread::Interaction::NiSurface
     void Manager::OnFrameUpdate(float a_delta)
     {
         std::scoped_lock lock{ _mutex };
-        static std::uint32_t frame = 0;
+        //static std::uint32_t frame = 0;
         //const bool logTiming = frame++ % TIMING_LOG_INTERVAL == 1;
-        const auto start = std::chrono::high_resolution_clock::now();
+        //const auto start = std::chrono::high_resolution_clock::now();
         auto& hud = Interface::SceneHUD::GetSingleton();
         hud.DebugNodeDrawBeginFrame();
         const auto* linkedThread = hud.GetLinkedThread();

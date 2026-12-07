@@ -513,7 +513,6 @@ namespace Thread::Interface
         }
 
         auto* dl = ImGuiMCP::GetWindowDrawList();
-        const ImGuiMCP::ImVec2 winPos = ImGuiMCP::GetWindowPos();
 
         // ── Panel fill: rounded body
         const ImGuiMCP::ImU32 bodyFill = (UI::Theme::Color.panelBackground & 0x00FFFFFFu) | (148u << 24);

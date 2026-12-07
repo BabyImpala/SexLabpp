@@ -123,7 +123,8 @@ namespace Thread::Interaction::NiSurface::Geometry
             if (const auto cached = shaftAssetTopologyCache.find(std::string(a_key)); cached != shaftAssetTopologyCache.end()) {
                 if (const auto match = std::ranges::find_if(cached->second, [&](const ShaftTopology& a_topology) {
                         return MatchesShaftTopology(a_topology, a_skin, a_skinData, a_partition, a_base);
-                    }); match != cached->second.end()) {
+                    });
+                    match != cached->second.end()) {
                     return *match;
                 }
             }

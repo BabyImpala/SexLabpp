@@ -390,7 +390,8 @@ namespace Registry
                     continue;
                 }
 
-                FxConfig config{ .priority = *source.priority };
+                FxConfig config{};
+                config.priority = *source.priority;
                 bool valid = true;
                 for (const auto& raceId : *source.races) {
                     const auto race = Util::FormFromString<RE::TESRace>(raceId);

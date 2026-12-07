@@ -159,7 +159,8 @@ namespace Registry
     template <typename E>
     constexpr size_t CountFlagSize()
     {
-        auto max = static_cast<size_t>(E::Total) - 1, ret = 0;
+        size_t max = static_cast<size_t>(E::Total) - 1;
+        size_t ret = 0;
         while ((1 << ret++) < max) {}
         return ret;
     }

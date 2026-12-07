@@ -38,7 +38,7 @@ namespace Registry
     }
 
     Scene::Scene(std::ifstream& a_stream, std::string_view a_hash, uint8_t a_version) :
-      hash(a_hash), enabled(true)
+      enabled(true), hash(a_hash)
     {
         // initialize start_animation to avoid crash
         start_animation = nullptr;

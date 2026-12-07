@@ -527,7 +527,9 @@ namespace Registry
                 continue;
             }
             const auto matches = [&](const RE::TESRace* a_race) { return a_race && std::ranges::contains(config.races, a_race); };
-            const int32_t tier = config.races.empty() ? 0 : matches(actorRace) ? 2 : matches(armorRace) ? 1 : -1;
+            const int32_t tier = config.races.empty() ? 0 : matches(actorRace) ? 2 :
+                                                        matches(armorRace)     ? 1 :
+                                                                                 -1;
             if (tier < 0) {
                 continue;
             }

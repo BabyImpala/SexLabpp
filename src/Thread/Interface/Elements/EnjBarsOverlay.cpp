@@ -306,9 +306,7 @@ namespace Thread::Interface
             // interaction string (centre)
             if (b.interactions[0] != '\0') {
                 const bool showInterText = inst->GetThreadProperty<bool>("VarUI_EnjInterText");
-                const ImGuiMCP::ImU32 interStrCol = showInterText
-                    ? UI::Theme::Enjoyment.interactionText
-                    : (UI::Theme::Enjoyment.interactionText & ~IM_COL32_A_MASK);  // zero alpha
+                const ImGuiMCP::ImU32 interStrCol = showInterText ? UI::Theme::Enjoyment.interactionText : (UI::Theme::Enjoyment.interactionText & ~IM_COL32_A_MASK);  // zero alpha
 
                 SetWindowFontSize(intrFt);
                 const float intrX = nameMaxX +
@@ -328,9 +326,7 @@ namespace Thread::Interface
             const ImGuiMCP::ImVec2 frameMax{ frameMin.x + zoneW, frameMin.y + frameH };
             const ImGuiMCP::ImVec2 borderMin{ frameMin.x - 0.5f, frameMin.y - 0.5f };
             const ImGuiMCP::ImVec2 borderMax{ frameMax.x + 0.5f, frameMax.y + 0.5f };
-            const float frameClipRadius = frameRounding >= 0.5f
-                                              ? std::min(frameRounding, std::max(std::min(frameH, zoneW) * 0.5f - 1.0f, 0.0f))
-                                              : 0.0f;
+            const float frameClipRadius = frameRounding >= 0.5f ? std::min(frameRounding, std::max(std::min(frameH, zoneW) * 0.5f - 1.0f, 0.0f)) : 0.0f;
 
             const float targetFill = FillFraction(b.enjoyment);
             if (std::abs(targetFill - b.targetFill) > 0.0005f) {
@@ -353,7 +349,7 @@ namespace Thread::Interface
             if (b.trailingFill > b.displayedFill + 0.0005f) {
                 const float trailW = zoneW * b.trailingFill;
                 const auto trailCorners = trailW >= zoneW - frameClipRadius ? ImGuiMCP::ImDrawFlags_RoundCornersAll : b.enjoyment < 0.0f ? ImGuiMCP::ImDrawFlags_RoundCornersRight :
-                                                                                                                                          ImGuiMCP::ImDrawFlags_RoundCornersLeft;
+                                                                                                                                           ImGuiMCP::ImDrawFlags_RoundCornersLeft;
                 const ImGuiMCP::ImVec2 trailMin = b.enjoyment < 0.0f ? ImGuiMCP::ImVec2{ frameMax.x - trailW, frameMin.y } : frameMin;
                 const ImGuiMCP::ImVec2 trailMax = b.enjoyment < 0.0f ? frameMax : ImGuiMCP::ImVec2{ frameMin.x + trailW, frameMax.y };
                 ImGuiMCP::ImDrawListManager::AddRectFilled(dl, trailMin, trailMax,
